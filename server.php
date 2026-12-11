@@ -56,7 +56,7 @@ function getBookPrice($title)
     foreach ($books as $book) {
         if ($book['title'] == $title) {
             return 'Book title: ' . $book['title'] .
-                   '<br>Price: ' . $book['price'];
+       ' | Price: ' . $book['price'];
         }
     }
 
