@@ -63,6 +63,34 @@ function getBookPrice($title)
     return 'Book ' . $title . ' does not exist!';
 }
 
+// BONUS: Get book list as table
+function getBookListAsTable()
+{
+    global $books;
+
+    $table = '<table class="table table-striped table-bordered mt-4">';
+    $table .= '<thead>
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Price</th>
+            <th>Image</th>
+        </tr>
+    </thead><tbody>';
+
+    foreach ($books as $book) {
+        $table .= '<tr>
+            <td>'.$book['id'].'</td>
+            <td>'.$book['title'].'</td>
+            <td>'.$book['price'].' SR</td>
+            <td><img src="images/'.$book['image'].'" width="50"></td>
+        </tr>';
+    }
+
+    $table .= '</tbody></table>';
+
+    return $table;
+}
 // Count books
 function countBooks()
 {
@@ -115,5 +143,15 @@ $server->register(
 );
 
 // Run service
+$server->register(
+    'getBookListAsTable',
+    array(),
+    array('return' => 'xsd:string'),
+    'urn:server',
+    'urn:server#booksServer',
+    'rpc',
+    'encoded',
+    'Get book list as table'
+);
 $server->service(file_get_contents("php://input"));
 ?>
