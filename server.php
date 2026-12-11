@@ -1,4 +1,3 @@
-
 <?php
 /* Student Name: Arwa Almalki
    Student ID: 44109038
