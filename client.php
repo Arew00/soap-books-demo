@@ -27,6 +27,7 @@ if (isset($_POST['title'])) {
 
 // Get all books
 $books = $client->call('getBookList');
+$table = $client->call('getBookListAsTable');
 
 ?>
 
@@ -74,6 +75,9 @@ $books = $client->call('getBookList');
     <h3 class="mb-3">All Books</h3>
 
     <?php echo $books; ?>
+<h3 class="mt-5 mb-3">Books Table</h3>
+
+<?php echo $table; ?>
 
 </div>
 
