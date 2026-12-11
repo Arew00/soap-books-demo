@@ -7,6 +7,7 @@ $wsdl = "https://soap-books-demo.ethiodeploy.app/server.php?wsdl";
 
 // Create SOAP Client
 $client = new nusoap_client($wsdl, 'wsdl');
+$client->setEndpoint('https://soap-books-demo.ethiodeploy.app/server.php');
 
 // Check for errors
 $error = $client->getError();
